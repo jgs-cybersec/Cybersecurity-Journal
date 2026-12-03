@@ -22,3 +22,18 @@ To address: This is an unusual email recipient address and not a normal Yahoo do
 ## Email Body Analysis
 
 Never interact with buttons or links without first confirming exactly where they lead. Check the raw source or Inspect to check where the button takes when it is clicked.
+
+## Shady attachment
+
+Phishing Techniques Used
+
+-Spoofed email address: The sender's display name is set to Netllx billing to appear legitimate
+
+-Sense of urgency: Using a suspended account notification to pressure the victim into acting quickly
+
+-Brand impersonation: Utilizing HTML templates and logos to mimic Netflix billing
+
+-Poor grammar and typos: Noticeable misspellings of Netflix
+
+-Attachments: Using a file attachment rather than a direct link to hide the malicious URL
+
