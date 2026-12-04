@@ -79,8 +79,37 @@ Once obtained the hash value, the reputation can be analyzed by **Talos Ip and D
 
 <img width="1162" height="527" alt="image" src="https://github.com/user-attachments/assets/e6d2c2b7-58a9-4a40-9e34-9f4668ea2746" />
 
+## Malware Sandboxes
+
+The online tools and services known as malware sandboxes, which allow files to be uploaded and analyzed in a controlled environment. This enables us to safely observe the behavior of a potentially malicious file without risking our own systems. For example, by uploading an attachment from a suspicious email, we can identify the URLs it attempts to contact, any additional payloads it downloads, and other indicators of compromise (IOCs).
+
+1. ANY.RUN===> nlike traditional sandboxes, it provides a hands-on experience in which you can interact with the environment, monitor processes, view network activity, and analyze system changes as they happen.
+<img width="1167" height="420" alt="image" src="https://github.com/user-attachments/assets/84f58a32-201d-4edb-9872-7f9b4ca1ccae" />
+
+2. Hybrid Analysis
+3. JOESandbox===> An advanced malware analysis. It performs both static and dynamic analysis on suspicious files and URLs. It generates comprehensive reports that highlight behavior, indicators of compromise, and threat classifications.
+   <img width="1167" height="560" alt="image" src="https://github.com/user-attachments/assets/65fc2e3d-1804-40b0-a8ae-0cff0e88ef39" />
+
+## Phishtool
+
+By combining threat intelligence, OSINT, email metadata, and automated analysis workflows, PhishTool provides a centralized view of phishing activity, helping you quickly identify malicious intent and extract valuable indicators of compromise.
+
+### Identifying Artifacts:
+
+<img width="1405" height="482" alt="image" src="https://github.com/user-attachments/assets/8a0e3bbd-53e8-4ef3-8b43-e7b929da142c" />
+
+Upon uploading an email to PhishTool, you are presented with many of the valuable artifacts. On the right-hand side, the tool provides the rendered HTML view, similar to what you'd see in your inbox, the raw HTML, and also the message source. 
+
+### Further Analysis:
+
+can analyze key components of the email, including authentication results, **transmission paths**, and any embedded URLs. If the email contains attachments, they can also be reviewed and analyzed directly within the platform, giving you a comprehensive view of the message in one place.
 
 
+<img width="1400" height="290" alt="image" src="https://github.com/user-attachments/assets/588ad5a3-afc6-403c-9aa9-d8892c2281ce" />
+
+Standout feature===> **Integration with VirusTotal**
+
+After conducting the investigation, Phishtool provides the feature to record evidence and document the phishing email.
 
 
 
