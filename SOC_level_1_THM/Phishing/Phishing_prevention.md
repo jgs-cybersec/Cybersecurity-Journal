@@ -71,8 +71,19 @@ This security feature provides:
 
 - Confidentiality: Keeps the content private and readable only by the intended recipient
 
+
 #### S/MIME Example
 
 <img width="1137" height="367" alt="image" src="https://github.com/user-attachments/assets/c4321aa3-897a-4d62-a0f9-8f45b3ec64a0" />
 
+### Technical Defenses
 
+Modern email systems employ various technical controls to help detect and block phishing messages before they reach users.
+
+- Email Filtering: Provides filtering based on IP and domain reputation, allowing for blocking or quarantining of suspicious messages.
+
+- Secure Email Gateways (SEGs): Scan messages to detect impersonation attempts, spoofing, and other phishing techniques that other filters might miss.
+
+- Link Rewriting: Replaces suspicious or unknown URLs with safe, redirected ones, giving the system time to scan and verify the link.
+
+- Sandboxing: Isolates and tests suspicious links or attachments in a secure, virtual environment to check for malicious behavior.
