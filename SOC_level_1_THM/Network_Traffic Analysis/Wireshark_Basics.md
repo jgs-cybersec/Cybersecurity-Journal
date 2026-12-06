@@ -52,3 +52,35 @@ GO===>Go to Packet
 - Mark certain packet by Right click and marking it.
 - Edit====> Find Packet===> select the type{String, filter, hex, Regular expression}==> type the corresponding detail using to find the packet
 - Packet comment: edit===>packet comments
+
+
+### Packet Filtering
+
+#### Apply as filter
+This is the most basic way of filtering traffic. While investigating a capture file, you can click on the field you want to filter and use the "right-click menu" or "Analyse --> Apply as Filter" menu to filter the specific value. 
+
+Apply as filter===> filter specific value.
+
+Eg: `tcp.dstport == 80`
+
+#### Conversation filter
+
+To filter by using more than 1 value.
+
+Eg: `ip.addr eq 44.228.249.3 and ip.addr eq 10.10.57.178`
+
+#### Apply as column
+
+To add a value as column in the packet list panel."right-click menu" or "Analyse --> Apply as Column"
+
+#### Follow Stream
+
+It is possible to reconstruct the streams and view the raw traffic as it is presented at the application level.right-click menu" or "Analyse --> Follow TCP/UDP/HTTP Stream" menu to follow traffic streams.
+
+#### Filter By Protocol Name or Port
+There are two basic ways to filter based on a specific protocol: by protocol name and by protocol port number.
+
+To filter by protocol port number, you can use the structure `tcp.port == <port number>` or `udp.port == <port number>`
+
+#### Filter By IP
+When analyzing a packet capture, there is often a need to filter for a specific IP. To filter for a specific IP, you can use the structure `ip.addr == <IP address>`.
