@@ -7,7 +7,7 @@
 -Apply protocol filters
 -Apply advanced filtering
 
-## Statistics Menu
+## Statistics Menu - Summary
  1. Resolved address===> All IP address and the corresponding host names in the capture file.
     `Statistics===>Resolved address`
     <img width="771" height="587" alt="image" src="https://github.com/user-attachments/assets/6d6e9924-8a14-484c-8d1a-18c065539be7" />
@@ -40,6 +40,67 @@
 
    <img width="890" height="315" alt="image" src="https://github.com/user-attachments/assets/96f6ad32-bb0e-4d64-af90-98f92693e331" />
    
+
+## Statistics Menu - Protocol Details
+
+1. IPv4 and IPv6
+   The statistics menu has two options for narrowing the statistics on packets containing a specific IP version.
+   `Statistics --> IPvX Statistics--> Select the option that need to be displayed.`
+2. DNS
+   This option breaks down all DNS packets from the capture file and helps analysts view the findings in a tree view.
+   `Statistics --> DNS`
+3. HTTP
+   This option breaks down all HTTP packets from the capture file and helps analysts view the findings in a tree view.
+   `Statistics --> HTTP`  
+       
+## Packet Filtering
+
+There are two types of filters in Wireshark-
+
+1. Capture Filters ====> This type of filter is used to save only a specific part of the traffic. It is set before capturing traffic and not changeable during the capture.
+2. Display Filters ===> This type of filter is used to investigate packets by reducing the number of visible packets, and it is changeable during the capture.
+
+*you cannot capture the event of interest if your capture filter is not matching the specific traffic pattern you are looking for.*
+
+### Capture Filter Syntax
+
+These filters use byte offsets hex values and masks with boolean operators, and it is not easy to understand/predict the filter's purpose at first glance. The base syntax is explained below:
+
+- Scope: host, net, port and portrange.
+- Direction: src, dst, src or dst, src and dst,
+- Protocol: ether, wlan, ip, ip6, arp, rarp, tcp and udp.
+- Sample filter to capture port 80 traffic: `tcp port 80`
+
+`"Capture --> Capture Filters` to see the examples.
+
+### Display Filter Syntax
+
+Sample filter to capture port 80 traffic: `tcp.port == 80`
+
+`Analyze --> Display Filters` to check the examples.
+
+### Comparison Operators
+
+<img width="1212" height="657" alt="image" src="https://github.com/user-attachments/assets/20de0c62-67d1-4d0c-8952-7a41e75b5b8b" />
+
+### Logical operators
+
+<img width="955" height="542" alt="image" src="https://github.com/user-attachments/assets/41959412-82c9-45d4-9252-3cf930d2371a" />
+
+## Protocol Filters
+
+### IP Filters
+<img width="1147" height="647" alt="image" src="https://github.com/user-attachments/assets/b2f5d29a-3755-4f2f-b555-b370a7e46985" />
+
+### TCP and UDP Filters
+<img width="1196" height="470" alt="image" src="https://github.com/user-attachments/assets/e3fe0e4a-cc1f-432a-bc93-29160a9d8d3b" />
+
+### Application Level Protocol Filters | HTTP and DNS
+<img width="1190" height="612" alt="image" src="https://github.com/user-attachments/assets/2d53ac68-069f-4db2-9d7a-aa55d69ec15a" />
+
+- `Analyze --> Display Filter Expression` In-built features for  refering and building filters.
+
+
 
 
 
