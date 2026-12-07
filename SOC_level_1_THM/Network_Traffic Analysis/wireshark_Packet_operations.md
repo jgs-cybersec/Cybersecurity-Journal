@@ -101,6 +101,23 @@ Sample filter to capture port 80 traffic: `tcp.port == 80`
 - `Analyze --> Display Filter Expression` In-built features for  refering and building filters.
 
 
+## Advanced Filters
+
+### Filter: "contains"
+
+<img width="852" height="567" alt="image" src="https://github.com/user-attachments/assets/c2ff26f0-ee7e-4e1f-a66c-d89c84f23870" />
+
+### Filter: "matches"
+
+<img width="827" height="562" alt="image" src="https://github.com/user-attachments/assets/436fd33a-0f9d-45c4-afcd-ece9a7fb8a3a" />
+
+### Filter: "in"
+
+<img width="832" height="522" alt="image" src="https://github.com/user-attachments/assets/3d70b385-6835-47a9-8746-2bfe80b1fa3b" />
+
+
+
+
 
 
 
