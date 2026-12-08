@@ -4,8 +4,37 @@
 
 ### TCP Connect Scan
 
-<img width="886" height="617" alt="image" src="https://github.com/user-attachments/assets/a24612cb-29ae-4d66-bdc0-b9abd7417d52" />
-<img width="892" height="562" alt="image" src="https://github.com/user-attachments/assets/648fee12-74c4-4ca8-8e23-e71d7a8e2853" />
-<img width="897" height="197" alt="image" src="https://github.com/user-attachments/assets/5eb7ca32-dfb8-4390-a76b-fd3e6b5d3f08" />
+#### TCP flag Filters
 
+- SYN: `tcp.flags.syn == 1`
+- ACK: `tcp.flags.ack == 1`
+- RST: `tcp.flags.reset == 1`
+- FIN: `tcp.flags.fin == 1`
+- SYN+ACK: `tcp.flags == 18 or (tcp.flags.syn == 1) and (tcp.flags.ack == 1)`
+- RST+ACK:`tcp.flags == 20 or (tcp.flags.reset == 1) and (tcp.flags.ack == 1)`
 
+1. TCP Connect Scan (-sT):
+Completes the three-way handshake.
+Used by non-privileged users (no root access required).
+TCP traffic shows a larger window size (usually > 1024 bytes).
+Identified by the filter: `tcp.flags.syn==1 and tcp.flags.ack==0 and tcp.window_size > 1024`.
+
+2. SYN Scan (-sS):
+Doesn’t complete the handshake (half-open scan).
+Used by privileged users (root required).
+Typically has smaller window sizes (<= 1024 bytes).
+Identified by the filter: `tcp.flags.syn==1 and tcp.flags.ack==0 and tcp.window_size <= 1024`.
+
+3. UDP Scan (-sU):
+No handshake required.
+Closed UDP ports return ICMP error messages (Type 3, Code 3).
+Identified by the filter: `icmp.type==3 and icmp.code==3`.
+
+####  How to Detect Patterns in Wireshark:
+- For TCP Connect Scans, look for SYN packets without ACK and with a large window size.
+- For SYN Scans, look for SYN packets without ACK and a smaller window size.
+- For UDP Scans, check for ICMP Type 3 (Destination Unreachable, Port Unreachable) messages indicating closed UDP ports.
+
+##### Which UDP port in the 55-70 port range is open?
+
+UDP scans receive a error message when the UDP port is closed, but unfortunately there is no response for ports that are open. This is why seeing this in the traffic is a bit more difficult. `udp.port in {55 .. 70}`
