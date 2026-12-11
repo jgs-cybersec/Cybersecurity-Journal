@@ -38,3 +38,27 @@ Identified by the filter: `icmp.type==3 and icmp.code==3`.
 ##### Which UDP port in the 55-70 port range is open?
 
 UDP scans receive a error message when the UDP port is closed, but unfortunately there is no response for ports that are open. This is why seeing this in the traffic is a bit more difficult. `udp.port in {55 .. 70}`
+
+## ARP Protocol
+
+- ARP (Address Resolution Protocol) enables devices to identify themselves on a local  network by mapping IP addresses to MAC addresses.
+- It is not secure, not routable, and lacks authentication.
+
+### ARP Poisoning (MITM Attack)
+
+- Attackers send malicious ARP packets to manipulate the IP-to-MAC table, intercepting traffic.
+- Tools exist for ARP attacks, but they can be detected with Wireshark and ARP analysis knowledge.
+
+### ARP Packet AnalysisTrack Uptime
+
+- Legitimate ARP traffic consists of request/response, announcements, and gratuitous packets.
+- Suspicious behavior includes:
+   1. Duplicate ARP responses (conflicting MAC addresses for the same IP).
+   2. ARP flooding (excessive ARP requests from a single MAC).
+
+### Wireshark Filters for Detection
+
+- `arp.opcode == 1` (ARP requests)
+- `arp.opcode == 2` (ARP responses)
+- `arp.duplicate-address-detected or arp.duplicate-address-frame` -> Possible ARP poisoning detection
+- `((arp) && (arp.opcode == 1)) && (arp.src.hw_mac == target-mac-address)` -> Possible ARP flooding from detection:
